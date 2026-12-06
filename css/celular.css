@@ -1,0 +1,530 @@
+/***********************************/
+/**                               **/
+/**   PAGINA WEB DISEÑADA POR:    **/
+/**   https://github.com/iecgerman**/
+/**                               **/
+/***********************************/
+
+:root {
+      /* PALETA DE COLORES */
+      --amarillo-guarico: #f6dc00;
+      --dark-blue: #475179;
+      --cyan: #168695;
+      --blanco: #ebeef1;
+      --carbon: #191919;
+      --gris: #717b7e;
+
+      /* Versiones más oscuras para TEXTO (contraste mínimo 4.5:1 sobre --blanco) */
+      --cyan-texto: #0f6b78;
+      --gris-texto: #565f62;
+      --rojo-aviso: #c00000;
+}
+
+* {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+}
+
+html {
+      font-size: 62.5%;
+      font-family: 'Lato', sans-serif;
+}
+
+body {
+      font-size: 1.6rem;
+      line-height: 1.5;
+      background-color: var(--blanco);
+      /* Footer siempre al fondo */
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+}
+
+main {
+      flex: 1;
+}
+
+picture {
+      display: block;
+}
+
+img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+}
+
+a {
+      text-decoration: none;
+}
+
+/* Texto solo para lectores de pantalla y buscadores (el <h1> del inicio) */
+.visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+}
+
+/* Indicador de foco visible para quien navega con teclado */
+a:focus-visible,
+.menu-toggle:focus-visible,
+.form__input:focus-visible,
+.form__cta:focus-visible {
+      outline: 3px solid var(--amarillo-guarico);
+      outline-offset: 2px;
+}
+
+/* En fondos claros el amarillo casi no se ve: usamos azul */
+.card__enlace:focus-visible,
+.card__thumbnail:focus-visible {
+      outline-color: var(--dark-blue);
+}
+
+/********************/
+/**     HEADER     **/
+/********************/
+
+.main-nav {
+      background-color: var(--dark-blue);
+}
+
+/* Barra superior: logo + botón de hamburguesa */
+.main-nav__bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+}
+
+.main-menu__link--logo {
+      display: block;
+      width: 160px;
+}
+
+.logo-menu {
+      width: 100%;
+}
+
+/* Botón de hamburguesa: solo se muestra si hay JavaScript */
+.menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      width: 48px;
+      height: 48px;
+      padding: 11px;
+      background: none;
+      border: 2px solid var(--blanco);
+      border-radius: 8px;
+      cursor: pointer;
+}
+
+.js .menu-toggle {
+      display: flex;
+}
+
+.menu-toggle__linea {
+      display: block;
+      width: 100%;
+      height: 3px;
+      background-color: var(--blanco);
+      border-radius: 2px;
+      transition:
+            transform 0.25s,
+            opacity 0.25s;
+}
+
+/* Las 3 líneas se convierten en una X al abrir */
+.menu-toggle[aria-expanded='true'] .menu-toggle__linea:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded='true'] .menu-toggle__linea:nth-child(2) {
+      opacity: 0;
+}
+
+.menu-toggle[aria-expanded='true'] .menu-toggle__linea:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Menú vertical. Sin JavaScript se queda siempre visible */
+.main-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+}
+
+.js .main-menu {
+      display: none;
+}
+
+.js .main-menu.main-menu--abierto {
+      display: flex;
+}
+
+.main-menu__item {
+      text-align: center;
+}
+
+.main-menu__item + .main-menu__item {
+      border-top: 1px solid rgb(235 238 241 / 20%);
+}
+
+.main-menu__link {
+      display: block;
+      padding: 1.4rem 1rem;
+      color: var(--blanco);
+      text-transform: uppercase;
+      font-size: 2.4rem;
+      font-weight: 700;
+}
+
+.main-menu__link:hover,
+.main-menu__link[aria-current='page'] {
+      color: var(--amarillo-guarico);
+}
+
+/***********************************/
+/**                               **/
+/**             MAIN              **/
+/**                               **/
+/***********************************/
+
+/* Se adapta solo: 1 columna en celular, más columnas si hay espacio */
+.contenedor__cards {
+      width: 100%;
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+}
+
+.card {
+      background-color: var(--blanco);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+}
+
+.card__thumbnail {
+      width: 100%;
+      max-width: 475px;
+      display: block;
+}
+
+.card__img {
+      width: 100%;
+}
+
+.card__titulo {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 4rem;
+      font-weight: 900;
+      text-transform: uppercase;
+}
+
+.card__enlace {
+      color: var(--dark-blue);
+}
+
+.card__enlace:hover {
+      color: var(--cyan-texto);
+}
+
+/***********************************/
+/**                               **/
+/**      BANNER E INFO CARD       **/
+/**                               **/
+/***********************************/
+
+.contenedor__banner {
+      width: 100%;
+}
+
+.banner__img {
+      width: 100%;
+}
+
+.contenedor__principal-info-form {
+      display: flex;
+      flex-direction: column;
+}
+
+.contenedor__informacion-de-paquete {
+      width: 100%;
+      max-width: 475px;
+      background-color: var(--blanco);
+      color: var(--cyan-texto);
+      font-size: 1.8rem;
+      line-height: 1.7;
+      text-align: center;
+      margin: 0 auto;
+}
+
+.info__title {
+      margin-top: 3.2rem;
+      color: var(--dark-blue);
+      font-weight: 900;
+}
+
+.info__fecha {
+      margin-top: 1.6rem;
+}
+
+.info__incluye {
+      margin-top: 1.6rem;
+      color: var(--gris-texto);
+}
+
+.info__descripcion {
+      display: flex;
+      margin-top: 1.6rem;
+}
+
+.info__asset {
+      width: 4rem;
+      color: var(--gris-texto);
+      align-self: center;
+      padding: 0.8rem;
+}
+
+.info__descripcion-partida {
+      padding: 0.8rem;
+      text-align: left;
+}
+
+.info__precio-persona {
+      margin-top: 1.6rem;
+}
+
+.info__precio {
+      margin-top: 1.6rem;
+      margin-bottom: 3.2rem;
+      font-size: 4rem;
+      font-weight: 900;
+
+      -webkit-text-stroke: 2px var(--cyan);
+      -webkit-text-fill-color: var(--amarillo-guarico);
+}
+
+/***********************************/
+/**                               **/
+/**    FORMULARIO DE CONTACTO     **/
+/**                               **/
+/***********************************/
+
+.contenedor__certificado {
+      display: flex;
+      width: 70%;
+      font-size: 4rem;
+      color: var(--dark-blue);
+      font-weight: normal;
+      text-transform: uppercase;
+      margin: 1.6rem auto;
+      text-align: center;
+      justify-content: center;
+}
+
+.contenedor__certificado img {
+      width: 100%;
+      margin-top: 3.2rem;
+}
+
+.form {
+      display: flex;
+      background-color: var(--blanco);
+      width: 90%;
+      max-width: 475px;
+      padding: 3.5em 1.5em;
+      margin: auto;
+}
+
+.form--promociones {
+      background-color: var(--dark-blue);
+      width: 100%;
+}
+
+.form__container {
+      width: 100%;
+      display: grid;
+      gap: 4rem;
+      grid-auto-columns: 100%;
+}
+
+.form__title {
+      text-align: center;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--dark-blue);
+      text-transform: uppercase;
+}
+
+.form__input {
+      font-family: inherit;
+      font-size: 3rem;
+      padding: 0.8em 1em;
+      border: none;
+      border-radius: 10px;
+}
+
+.form__input--message {
+      resize: none;
+      margin-bottom: 0.5em;
+}
+
+.form__cta {
+      font-family: inherit;
+      font-size: 4rem;
+      background-color: var(--amarillo-guarico);
+      color: var(--cyan-texto);
+      border: none;
+      font-weight: 900;
+      padding: 0.5em 0;
+      border-radius: 50px;
+      cursor: pointer;
+}
+
+.form__cta:hover {
+      filter: brightness(0.95);
+}
+
+/* FIN DEL FORMULARIO */
+
+.contenedor__principal-terminos-y-condiciones p {
+      padding: 1rem;
+      font-size: 1.2rem;
+      text-align: justify;
+      color: var(--gris-texto);
+      font-weight: bold;
+      margin-top: 2rem;
+}
+
+.contenedor__principal-terminos-y-condiciones p span {
+      color: var(--carbon);
+}
+
+.contenedor__principal-terminos-y-condiciones p .span__red {
+      color: var(--rojo-aviso);
+}
+
+/**  FOOTER **/
+
+footer {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0.4rem;
+      width: 100%;
+      min-height: 50px;
+      padding: 1rem;
+      background-color: var(--carbon);
+      color: var(--blanco);
+      font-size: 1.2rem;
+      text-align: center;
+}
+
+footer a {
+      color: var(--blanco);
+}
+
+footer a:hover {
+      color: var(--amarillo-guarico);
+}
+
+/***********************************/
+/**        UNA SOLA PÁGINA        **/
+/***********************************/
+
+html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+      html {
+            scroll-behavior: auto;
+      }
+}
+
+.header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+}
+
+.main-menu__link--logo {
+      width: 120px;
+}
+
+.hero {
+      background-color: var(--cyan-texto);
+      color: var(--blanco);
+      text-align: center;
+      padding: 5rem 2rem 6rem;
+}
+
+.hero__titulo {
+      font-size: clamp(3.6rem, 9vw, 6.4rem);
+      font-weight: 900;
+      text-transform: uppercase;
+}
+
+.hero__texto {
+      max-width: 60ch;
+      margin: 1.6rem auto 3rem;
+      font-size: 2rem;
+}
+
+.hero__cta {
+      display: inline-block;
+      padding: 0.6em 1.6em;
+      border-radius: 50px;
+      background-color: var(--amarillo-guarico);
+      color: var(--dark-blue);
+      font-size: 2.4rem;
+      font-weight: 900;
+      text-transform: uppercase;
+}
+
+.hero__cta:hover {
+      filter: brightness(0.95);
+}
+
+.seccion__titulo {
+      padding: 4rem 1rem 2rem;
+      text-align: center;
+      text-transform: uppercase;
+      font-size: clamp(3rem, 6vw, 4.8rem);
+      font-weight: 900;
+      color: var(--dark-blue);
+}
+
+/* Mensajes de gracias / error: se muestran con la URL #gracias o #error */
+.aviso {
+      display: none;
+      padding: 2rem;
+      text-align: center;
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--dark-blue);
+}
+
+.aviso:target {
+      display: block;
+}
+
+.aviso--error {
+      color: var(--rojo-aviso);
+}
+
+.aviso img {
+      max-width: 300px;
+      margin: 2rem auto;
+}
